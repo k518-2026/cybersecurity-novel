@@ -20,6 +20,11 @@ from PIL import Image, ImageDraw, ImageFont
 JST = timezone(timedelta(hours=9))
 logger = logging.getLogger("cybersecurity-novel")
 
+# "python src/main.py" でも "python -m src.main" でも src.claude_reviewer を読めるようにする
+_BASE_DIR = str(Path(__file__).resolve().parent.parent)
+if _BASE_DIR not in sys.path:
+    sys.path.insert(0, _BASE_DIR)
+
 DEFAULT_OLLAMA_HOSTS = [
     os.environ.get("OLLAMA_HOST", "").strip(),
     "http://rtx5060lp:11434",
@@ -417,7 +422,8 @@ def plan_new_episodes(ollama_host: str, planner_model: str, existing_eps: List[D
     return planned
 
 
-def write_episode_markdown(ollama_host: str, writer_model: str, planner_model: str, plan: Dict[str, Any], out_md: Path) -> None:
+def write_episode_markdown(ollama_host: str, writer_model: str, planner_model: str, plan: Dict[str, Any], out_md: Path) -> bool:
+    """原稿を書き、Claude で校閲して content/ に保存する。校閲に通らなければ False（pending_review/ に置く）。"""
     ep_num = plan["episode_num"]
     slug = plan["slug"]
     raw_title = re.sub(r"^第\s*\d+\s*話\s*", "", str(plan.get("title", "")).strip())
@@ -487,9 +493,16 @@ figure_image: "fig{ep_num:02d}_{slug}.png"
 ---
 
 """
+    from src.claude_reviewer import review_or_hold
+    reviewed = review_or_hold(frontmatter + body.strip() + "\n", out_md.stem, "cybersecurity",
+                              work={"title": full_title, "theme": theme, "category": category},
+                              work_id=f"ep{ep_num}")
+    if reviewed is None:
+        return False
     out_md.parent.mkdir(parents=True, exist_ok=True)
-    out_md.write_text(frontmatter + body.strip() + "\n", encoding="utf-8")
-    logger.info(f"Saved episode Markdown: {out_md} ({len(body)} chars)")
+    out_md.write_text(reviewed, encoding="utf-8")
+    logger.info(f"Saved episode Markdown: {out_md} ({len(reviewed)} chars, reviewed)")
+    return True
 
 
 def rebuild_pages(base_dir: Path) -> None:
@@ -500,6 +513,8 @@ def rebuild_pages(base_dir: Path) -> None:
 def git_sync_and_push(base_dir: Path, count_label: str) -> bool:
     try:
         subprocess.run(["git", "add", "content/", "docs/", "src/build_site.py"], cwd=str(base_dir), check=True)
+        if (base_dir / "data" / "reviews").exists():
+            subprocess.run(["git", "add", "data/reviews/"], cwd=str(base_dir), check=True)
         diff = subprocess.run(["git", "diff", "--staged", "--quiet"], cwd=str(base_dir))
         if diff.returncode == 0:
             logger.info("No staged changes to commit.")
@@ -587,6 +602,8 @@ def main() -> None:
             subprocess.run(["git", "fetch", "origin", "main"], cwd=str(base_dir), check=False, env=git_env)
             subprocess.run(["git", "merge", "--no-edit", "-X", "ours", "origin/main"], cwd=str(base_dir), check=False, env=git_env)
 
+        from src.claude_reviewer import require_api_key
+        require_api_key()
         ollama_host, models = resolve_ollama()
         if not ollama_host:
             logger.error("Ollama server is offline or unreachable.")
@@ -609,7 +626,9 @@ def main() -> None:
             slug = plan["slug"]
             logger.info(f"\n=== [{idx}/{len(plans)}] Generating Episode #{ep_num:02d}: {plan.get('title')} ===")
             out_md = base_dir / "content" / f"{today_str}_ep{ep_num:02d}_{slug}.md"
-            write_episode_markdown(ollama_host, writer_model, planner_model, plan, out_md)
+            if not write_episode_markdown(ollama_host, writer_model, planner_model, plan, out_md):
+                logger.error(f"Episode #{ep_num:02d} は Claude 校閲に通らなかったので図・挿絵を作らず次へ進む。")
+                continue
 
             fig_path = base_dir / "content" / "figures" / f"fig{ep_num:02d}_{slug}.png"
             render_clean_architecture_diagram(
