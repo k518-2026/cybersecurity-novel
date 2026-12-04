@@ -5,3 +5,6 @@ content/figures/*.aux
 content/figures/*.log
 content/figures/*.pdf
 content/illustrations/_panels_tmp/
+
+# Claude 校閲に通らなかった原稿（公開しない）
+pending_review/
