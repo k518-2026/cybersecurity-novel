@@ -404,16 +404,21 @@ def plan_new_episodes(ollama_host: str, planner_model: str, existing_eps: List[D
 4. `panel_prompts` は英語で4要素（1コマ目〜4コマ目の明るい研究室・情報科学部メンバーの情景描写、文字や吹き出しなし）。
 5. `diagram_nodes` は日本語で4要素（1.脅威、2.検知・境界、3.暗号・防御コア、4.安全性保証、各 `desc` は45文字以内）。"""
 
-        raw = call_ollama_chat(
-            host=ollama_host,
-            model=planner_model,
-            system_prompt="Output a single valid JSON object matching the schema.",
-            user_prompt=user_prompt,
-            temperature=0.72,
-            num_predict=1400,
-            response_format=plan_schema,
-        )
-        it = json.loads(raw, strict=False)
+        # 題名が「第N話」だけで中身が空のことがある（113本中8本）。空なら2回まで企画をやり直す。
+        for attempt in range(1, 4):
+            raw = call_ollama_chat(
+                host=ollama_host,
+                model=planner_model,
+                system_prompt="Output a single valid JSON object matching the schema.",
+                user_prompt=user_prompt,
+                temperature=0.72,
+                num_predict=1400,
+                response_format=plan_schema,
+            )
+            it = json.loads(raw, strict=False)
+            if re.sub(r"^第\s*\d+\s*話\s*", "", str(it.get("title", "")).strip()):
+                break
+            logger.warning(f"  -> Episode #{ep_n:02d} の題名が空なので企画をやり直す（{attempt}/3）")
         slug = re.sub(r"[^a-z0-9_]+", "_", str(it.get("slug", f"cyber_defense_{ep_n}")).lower()).strip("_") or f"cyber_defense_{ep_n}"
         it["episode_num"] = ep_n
         it["slug"] = slug
@@ -423,10 +428,15 @@ def plan_new_episodes(ollama_host: str, planner_model: str, existing_eps: List[D
 
 
 def write_episode_markdown(ollama_host: str, writer_model: str, planner_model: str, plan: Dict[str, Any], out_md: Path) -> bool:
-    """原稿を書き、Claude で校閲して content/ に保存する。校閲に通らなければ False（pending_review/ に置く）。"""
+    """原稿を書き、崩れを直して（指定時は Claude でも校閲して）content/ に保存する。
+    直せない崩れが残れば False（pending_review/ に置く）。"""
     ep_num = plan["episode_num"]
     slug = plan["slug"]
     raw_title = re.sub(r"^第\s*\d+\s*話\s*", "", str(plan.get("title", "")).strip())
+    if not raw_title:
+        # 企画をやり直しても題名が空のときは、テーマを題名にする（空の題名で公開しない）
+        raw_title = str(plan.get("theme", "")).strip()[:40] or f"サイバー防衛 {ep_num}"
+        logger.warning(f"Episode #{ep_num:02d}: 題名が空なのでテーマを題名にした: {raw_title}")
     full_title = f"第{ep_num}話 {raw_title}"
     theme = str(plan.get("theme", "先端サイバーセキュリティ"))
     category = str(plan.get("category", "ai_security"))
@@ -468,7 +478,9 @@ def write_episode_markdown(ollama_host: str, writer_model: str, planner_model: s
         system_prompt="あなたは情報セキュリティと暗号数理に精通した青春ライトノベル作家です。正確でわかりやすくドラマチックな日本語で執筆してください。",
         user_prompt=story_prompt,
         temperature=0.72,
-        num_predict=4500,
+        # 4500 では最後のコラムの前で切れる回が多かった（113本中32本でコラムの見出しが無い）。
+        # num_ctx 8192 から指示文（約1,500）を引いた範囲で増やす。
+        num_predict=6500,
     )
 
     safe_title = full_title.replace('"', '\\"')
@@ -614,7 +626,9 @@ def main() -> None:
             sys.exit(1)
 
         planner_model = "qwen3.5:9b" if "qwen3.5:9b" in models else (models[0] if models else "qwen3.5:9b")
-        writer_model = "qwen3.5:9b" if "qwen3.5:9b" in models else ("shosetsu:latest" if "shosetsu:latest" in models else planner_model)
+        # 2026-12-04: 本文は shosetsu（gemma4:12b ベース）で書く。qwen3.5:9b は日本語の本文が崩れる
+        # （中国語の字の混入・英字の切れ端。書き比べで確認）ので、企画（JSON）だけに使う。
+        writer_model = "shosetsu:latest" if "shosetsu:latest" in models else planner_model
         logger.info(f"Servers OK | Ollama: {ollama_host} (planner={planner_model}, writer={writer_model}) | DrawThings: {dt_host} ({dt_model})")
 
         existing_eps = scan_existing_episodes(base_dir)
