@@ -4,7 +4,7 @@ import glob
 import shutil
 import html
 
-BASE_DIR = r"e:\GoogleAntigravity\books\cybersecurity-novel"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT_DIR = os.path.join(BASE_DIR, "content")
 DOCS_DIR = os.path.join(BASE_DIR, "docs")
 STORIES_DIR = os.path.join(DOCS_DIR, "stories")
