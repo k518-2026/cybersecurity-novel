@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第116話 虚空の共鳴と意思の防壁 〜神経同期型ゼロトラスト・アーキテクチャの実装〜 | 放課後サイバーディフェンス・ラボ</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Shippori+Mincho:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="story-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../index.html">トップ (目次)</a> &gt; <span>第116話</span>
+      </div>
+      <div class="story-ep-tag">Episode 116</div>
+      <h1 class="story-main-title">虚空の共鳴と意思の防壁 〜神経同期型ゼロトラスト・アーキテクチャの実装〜</h1>
+      <div class="story-meta">
+        <span>📚 学習テーマ: <strong>ニューロモルフィック・エッジデバイスを用いた神経同期型ゼロトラスト認証システムの構築と、動的な信頼スコアに基づく自律的アクセス制御。</strong></span>
+        <span>🏫 登場人物: 城崎悠真（部長・高2）、橘葵（部員・高2）、芹沢涼香准教授（大学メンター）</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container story-container">
+
+    <!-- ストーリーイラスト (4コマ漫画) -->
+    <section class="visual-card">
+      <div class="visual-header">
+        <h2>🎨 4コマ漫画挿絵（文字なし）</h2>
+        <span class="visual-badge">AI高解像度生成</span>
+      </div>
+      <div class="visual-body">
+        <img src="../assets/images/ep116_4koma.png" alt="第116話 ストーリーイラスト" class="responsive-img">
+        <p class="caption">▲ 【挿絵】青葉台高校 情報科学部＆帝都科学大学サイバーディフェンス・ラボでの実践シーン</p>
+      </div>
+    </section>
+
+    <!-- 4コマ漫画セリフ（日・英バイリンガル）※存在する場合 -->
+    
+            <div class="koma-script-box">
+              <div class="koma-script-header">
+                <h3>💬 4コマ漫画キャラクターセリフ (Story Dialogue Script)</h3>
+                <span class="lang-tag">日・英バイリンガル (JA / EN)</span>
+              </div>
+              <div class="koma-panels-list">
+                
+                <div class="koma-panel-item">
+                  <div class="koma-panel-badge">1コマ目（起）</div>
+                  <div class="koma-panel-body">
+                    <div class="koma-situation">導入場面の描写</div>
+                    <div class="koma-dialogue-ja">🗣️ <span class="koma-char-name">[葵]</span> 「……待って。この波形、見て。周期の端々に、極めて微細なノイズが混ざっているわ」<br><span class="koma-char-name">[結衣]</span> 「不思議です。このノイズは単なる電気的干渉ではなく、人間の意識の揺らぎに近い特異な周波数を持っています」</div>
+                    <div class="koma-dialogue-en">🌐 <span class="koma-char-name">[Aoi]</span> "...Wait. Look at this waveform. There's extremely subtle noise mixed into the edges of the period."<br><span class="koma-char-name">[Yui]</span> "It's strange. This noise isn't just electrical interference; it has a unique frequency band close to human conscious fluctuations."</div>
+                  </div>
+                </div>
+                
+                <div class="koma-panel-item">
+                  <div class="koma-panel-badge">2コマ目（承）</div>
+                  <div class="koma-panel-body">
+                    <div class="koma-situation">原因分析場面</div>
+                    <div class="koma-dialogue-ja">🗣️ <span class="koma-char-name">[神崎]</span> 「こっちはおかしいぞ。外部からのパケット流入はほとんど検知されてない。まるで中から誰かが『声をかけている』ような……」</div>
+                    <div class="koma-dialogue-en">🌐 <span class="koma-char-name">[Kanzaki]</span> "Something's wrong here. There's almost no packet inflow from the outside. It's as if someone is 'calling out' from the inside..."</div>
+                  </div>
+                </div>
+                
+                <div class="koma-panel-item">
+                  <div class="koma-panel-badge">3コマ目（転）</div>
+                  <div class="koma-panel-body">
+                    <div class="koma-situation">防御実装・検証場面</div>
+                    <div class="koma-dialogue-ja">🗣️ <span class="koma-char-name">[神崎]</span> 「よし、新しいセキュリティ・プロトコルを流し込むぜ！ これで『動的な門番』を実装するってわけだ」<br><span class="koma-char-name">[結衣]</span> 「……完璧です。理論上の整合性が保たれました。ノイズの『共鳴』を物理的に遮断できたのは、私たちの計算が正しかった証拠です」</div>
+                    <div class="koma-dialogue-en">🌐 <span class="koma-char-name">[Kanzaki]</span> "Alright, let's inject the new security protocol! This is how we implement the 'dynamic gatekeeper'."<br><span class="koma-char-name">[Yui]</span> "...Perfect. Theoretical consistency has been maintained. The fact that we could physically block the noise 'resonance' proves our calculations were correct."</div>
+                  </div>
+                </div>
+                
+                <div class="koma-panel-item">
+                  <div class="koma-panel-badge">4コマ目（結）</div>
+                  <div class="koma-panel-body">
+                    <div class="koma-situation">解決と未来への展望</div>
+                    <div class="koma-dialogue-ja">🗣️ <span class="koma-char-name">[葵]</span> 「単なる防御の成功だけじゃないわ。彼らは人間の『意識の揺らぎ』という極めて個人的なバイオメトリクス・ノイズを逆手に取ったのよ」<br><span class="koma-char-name">[神崎]</span> 「へへっ、褒められると照れるな。でも、次はもっと強固なものを作りたいぜ。本当の意味での『意思の防壁』ってやつをさ」</div>
+                    <div class="koma-dialogue-en">🌐 <span class="koma-char-name">[Aoi]</span> "It's not just about a successful defense. They exploited extremely personal biometric noise—human conscious fluctuations."<br><span class="koma-char-name">[Kanzaki]</span> "Heh, I'm flattered, but next time I want to build something even stronger. A true 'wall of will,' so to speak."</div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+            
+
+    <!-- 小説本文 -->
+    <section class="novel-section">
+      <div class="section-title">
+        <h2>📖 小説本文</h2>
+      </div>
+      <div class="novel-body">
+        <p>放課後の研究室には、サーバーラックから発せられる微かな駆動音と、数台のモニターが放つ淡い光だけが漂っていた。</p>
+<p class="dialogue">「いいですか、今回の核心は『ゼロトラスト』の概念を、神経レベルまで落とし込むことにあります」</p>
+<p>城崎はホワイトボードに複雑な数式を書き込みながら、落ち着いた声で語り始めた。彼は眼鏡の縁を指先で押し上げ、生徒たちの方へ向き直る。</p>
+<p class="dialogue">「従来の認証は、『鍵を持っているか』を確認するだけでした。しかし、このニューロモルフィック・エッジデバイスを用いたシステムでは、ユーザーの神経活動とシステムの反応が『共鳴』しているかを判定します。例えるなら、合唱の練習と同じです。指揮者の意図と、全員の息遣いが完璧に一致していなければ、正しい旋律は生まれません。その同期の精度を動的に評価するのが、今回の認証理論です」</p>
+<p class="dialogue">「なるほど……単なるパスワードの正誤じゃなくて、『ノリ』が合ってるかをチェックするってことか」</p>
+<p>神崎が実機デバイスを手に取り、手際よくケーブルを接続しながら笑った。彼は実践派らしく、理論よりもまず動くものに興味を示す。</p>
+<p class="dialogue">「よし、接続完了！ 信号は安定してるぜ。見てくれ、この反応速度。理想的な同期状態だ」</p>
+<p>神崎の操作に従い、モニターには滑らかな正弦波に近いグラフが描かれた。しかし、その平穏な風景を破ったのは、葵だった。彼女は身を乗り出し、拡大された波形の細部を凝視している。</p>
+<p class="dialogue">「……待って。この波形、見て。周期の端々に、極めて微細なノイズが混ざっているわ」</p>
+<p>葵の指先がモニターの一点を指す。それは一見すると環境由来の誤差に見えるが、規則的な揺らぎを伴っていた。</p>
+<p class="dialogue">「ノイズ……？ 接続は正常だって言ったばかりじゃないか」</p>
+<p>神崎が首を傾げる。結衣は既に端末を叩き、そのノイズの周波数特性を高速で解析し始めていた。彼女の表情はいつもの冷静さを保っているが、瞳には集中の色が宿る。</p>
+<p class="dialogue">「……不思議です。このノイズ、単なる電気的な干渉ではありません。解析したところ、人間の意識の揺らぎに近い特異な周波数帯域を持っています」</p>
+<p>結衣の声が低く響く。彼女の指がキーボードの上で踊り、抽出されたスペクトルを画面に投影した。</p>
+<p class="dialogue">「この波形は……まるで『意志』に近いリズムを持っているみたいです」</p>
+<p>その瞬間だった。
+　静かな室内を、鋭い電子音の警報が切り裂いた。監視モニターの端に赤く点滅する警告灯が現れ、認証システムのステータスが「異常検知」へと一変する。</p>
+<p class="dialogue">「なっ……！？ なんでだよ！」</p>
+<p>神崎が慌ててキー入力を試みるが、システムはそれに応答しない。
+　葵は表情を硬くし、赤く点滅する警告と、その背後に潜む異常な波形を見つめた。彼女の瞳には、技術者としての鋭い洞察が宿っている。</p>
+<p class="dialogue">「……これは単なるバグではありません」</p>
+<p>葵の声は低く、しかし確信に満ちていた。</p>
+<p class="dialogue">「意図的な介入です」</p>
+<div class="scene-break">✦ ✦ ✦</div>
+<p>警報の電子音が鳴り止んだ後、研究室には重苦しい沈黙が漂った。しかし、その静寂を破ったのは結衣の鋭い打鍵音だった。彼女は瞬時に解析モードへ移行し、抽出したノイズ波形を数理モデルへと流し込む。</p>
+<p class="dialogue">「……解析を進めています。このノイズには、高次元のフーリエ変換を施しても消えない特異な構造があります」</p>
+<p>結衣の瞳がモニターの光を反射する。彼女は複雑な数式とグラフの群れを次々と展開していった。
+「単一の周波数ではなく、複数の波形が干渉し合って『偽りの均衡』を作り出しているような……そんな数学的特徴が見て取れます」</p>
+<p>城崎は葵の隣に立ち、彼女が見つめるモニターへと視線を移した。彼は手元のタブレットを操作し、認証システムの内部パラメータを動的に表示させる。
+「結衣さんの言う通りですね。見てください、この『信頼スコア』の推移を」</p>
+<p>グラフ上の数値は、一定の閾値——システムが『信頼できる』と判断する境界線——のすぐ上で、激しく上下に震えていた。まるで、崖の縁でバランスを取る綱渡り者のような動きだ。
+「この波形は、システムの判定をギリギリのところで回避し続けています。一歩でも外れれば拒絶されるが、内側に入り込めば突破できる。その境界線上を正確に狙っているんです」</p>
+<p>一方で神崎は、エッジデバイス側の物理的なアクセスログを必死に掘り返っていた。
+「こっちは……おかしいぞ。外部からのパケットの流入はほとんど検知されてない。まるで中から誰かが『声をかけている』ような……いや、通信経路を正規のものに擬態させてるのか？」</p>
+<p>神崎が画面を指差した。そこには、特定の時間間隔で発生する微細な信号の痕跡があった。
+「見てくれ、このログ。ごくわずかな周期性があるんだ。まるで心臓の鼓動みたいに、一定の間隔で『微細なノイズ』を流し込んでる。これが……」</p>
+<p>葵はその言葉を遮るように、モニターに映る複雑な構造図を見つめた。彼女は自身の直感と、これまでの理論的積み重ねを脳内で統合していく。
+「神崎君が見つけたその周期性……それがこのシステムの脆弱性を突く『共鳴』の種なのね」</p>
+<p>葵の声には、ある種の予見に近い静かな熱が宿っていた。
+「ゼロトラスト・アーキテクチャは、常に相手を疑うことで守りを固める。でも、もし攻撃者がその『疑いの基準』そのものを揺さぶる周波数を送り込んでいたら？ システム自体が自分の判断に迷い、虚空に共鳴するように開いてしまう……」</p>
+<p>城崎は葵の言葉を受け取り、提示されたデータと数理モデルを最終的に照らし合わせた。彼は眼鏡のブリッジを押し上げ、確信を持って告げた。</p>
+<p class="dialogue">「葵さんの予見通りです。神崎君が見つけた周期的なノイズは、システムの信頼スコアを意図的に操作している証拠です。これは外側からの破壊ではなく、内部の判断基準を『揺らぎ』によって無力化しようとする、高度なインサイド・エミュレーション……」</p>
+<div class="scene-break">✦ ✦ ✦</div>
+<p class="dialogue">「解析は終わりましたね。次は『意志の防壁』を構築するフェーズです」</p>
+<p>城崎の声が静かな研究室に響く。彼はキーボードを叩きながら、隣に座る結衣と視線を交わした。結衣は既に数理モデルをベースにした新しい認証ロジックのコードを書き進めている。
+「動的な信頼スコアの変化をより敏感に捉える必要がありますね。攻撃者が送り込むノイズによって、システムが『迷い』を生じさせないための閾値を再定義します」</p>
+<p>結衣の指先が正確にキーを打つたび、画面上のソースコードが更新されていく。彼女は複雑な数式を簡潔なアルゴリズムへと落とし込み、城崎はその意図を汲み取りながら、システム全体のアーキテクチャへの統合を進めた。</p>
+<p>一方で神崎は、実験用のニューロモルフィック・エッジデバイスに直接手を掛けていた。
+「よし、新しいセキュリティ・プロトコルを流し込むぜ！ これで、怪しい動きを見せたら即座にアクセス権を剥奪する『動的な門番』を実装するってわけだ」</p>
+<p>神崎が集中してコマンドを入力している間、葵はメインモニターの前に立ち、リアルタイムで変動する信頼スコアのグラフを注視していた。
+「……動き出したわね。信頼スコアの推移を見て。攻撃者のノイズに対して、システムが自律的に『疑い』の度合いを調整し始めている」</p>
+<p>しかし、防壁を適用した直後のことだった。突如としてモニターに真っ赤な警告灯が点滅し、デバイスから異音のような振動が伝わった。
+「えっ、何！？ システムが拒絶反応を起こしてるぞ！」
+　神崎の声が裏返る。信頼スコアのグラフは極端な振れを見せ、システム全体が不安定なループに陥った。</p>
+<p>城崎は眉をひそめ、瞬時にログをスキャンした。
+「……予期せぬ挙動ですね。システムの自己防衛機能が過剰に反応して、正常な通信まで遮断しようとしている。これは、先ほど話した『同期周波数』の概念が影響している可能性があります」</p>
+<p>城崎は葵と結衣を見渡し、指示を出した。
+「神崎君、解析時に見つけたあの『微細な周期性』を再確認してくれ。あれはシステムの判断基準だけを揺さぶるのではなく、システム自体のリズムとも共鳴しているはずだ」</p>
+<p>結衣が素早くノイズの周波数を抽出し、城崎はその数値をカットオフ・フィルタリングのパラメータへと変換した。
+「この特定の周期だけを『虚空の共鳴』として切り離す処理を追加します。これで、システムの意志と攻撃者のノイズを分離できるはずです」</p>
+<p>神崎が急いで修正コードを適用する。数秒の沈黙の後、激しく乱れていたグラフの波形が、まるで凪のように滑らかに落ち着いた。
+「……来た。安定したね」
+　葵が安堵の息をつく。モニターには、侵入者のノイズ波形が完全に遮断され、システムが本来の秩序を取り戻した様子が映し出されていた。</p>
+<div class="scene-break">✦ ✦ ✦</div>
+<p>ラボの照明が少しだけ落とされ、窓の外から差し込む茜色の光がデスクを赤く染めていた。
+　静寂が訪れた室内で、神崎が拳を突き上げた。</p>
+<p class="dialogue">「ついにやったぜ！ あの不安定なループ、俺たちの手でねじ伏せたぞ！」</p>
+<p>神崎は弾けるような笑みを浮かべ、隣にいた結衣とハイタッチを交わした。結衣は少しだけ照れたように視線を落としたが、その口元には隠しきれない満足感が滲んでいる。彼女は手元の端末で最後の一行まで数理モデルの完全性を検証し、確定の印を出した。</p>
+<p class="dialogue">「……完璧です。理論上の整合性が保たれました。このカットオフ・フィルタリングによって、ノイズの『共鳴』を物理的に遮断できたのは、私たちの計算が正しかった証拠です」</p>
+<p>葵はモニターに映る平穏な波形を見つめながら、深く、静かな溜息をついた。彼女は椅子にもたれかかり、思考を巡らせるように呟く。</p>
+<p class="dialogue">「単なる防御の成功だけじゃないわ。今回の事案で一番驚いたのは、攻撃の手口よ。彼らはシステムそのものを壊すのではなく、人間の『意識の揺らぎ』という極めて個人的なバイオメトリクス・ノイズを逆手に取った。いわば、心の隙間に入り込むような手法……。それは技術的な高度さ以上に、恐ろしい洞察力が必要な攻撃だったわ」</p>
+<p>城崎はそれらの言葉を受け止め、穏やかな笑みを浮かべて部員たちを見渡した。彼は手元のタブレットを閉じると、優しく語りかけた。</p>
+<p class="dialogue">「葵さんの指摘通りです。意識の揺らぎという、本来なら『信頼できる個人の証』であるはずの要素を攻撃の足掛かりにする。それは高度な心理的ハッキングに近いものがありますね。ですが、今日皆さんが見せた対応は素晴らしい。理論の壁に突き当たりながらも、実機での挙動から真実に辿り着こうとする姿勢。僕自身、皆さんの成長に驚かされましたよ」</p>
+<p>城崎の言葉に、神崎が再び身を乗り出す。</p>
+<p class="dialogue">「へへっ、褒められると照れるな。でも、次はもっと強固なものを作りたいぜ。どんなノイズにも動じない、本当の意味での『意思の防壁』ってやつをさ」</p>
+<p>神崎の言葉に、葵も結衣も微笑んで頷いた。
+　窓の外では、夕焼けが刻一刻と濃さを増し、研究室の隅々まで黄金色を落としていく。その光景を背に、彼らは次なる挑戦への予感に胸を躍らせていた。</p>
+<p class="dialogue">「……次は何を作ろうか？」</p>
+<p>神崎の問いかけに、四人の笑い声が重なり、夕闇へと溶けていった。</p>
+      </div>
+    </section>
+
+    <!-- TikZ 技術構造図解 -->
+    <section class="visual-card">
+      <div class="visual-header">
+        <h2>📊 セキュリティ構造図解 (TikZ LuaLaTeX生成)</h2>
+        <span class="visual-badge">国家安全基準・工学図解</span>
+      </div>
+      <div class="visual-body">
+        <img src="../assets/images/fig116_neural_sync_zero_trust.png" alt="第116話 セキュリティ構造図解" class="responsive-img">
+        <p class="caption">▲ 【技術構造図】IPAデジタルスキル標準・国際規格に準拠した仕組みのモデル化</p>
+      </div>
+    </section>
+
+    <!-- 深掘りコラム -->
+    <section class="column-section">
+      <div class="section-title">
+        <h2>💡 高校生のためのセキュリティ深掘りコラム ＆ 大学進路ガイド</h2>
+      </div>
+      
+            <div class="column-box">
+              <h3>💡 1. 今回の脅威と背景メカニズム</h3>
+              <div class="column-content">
+                <p>今回の物語で描かれたのは、従来の「IDやパスワードを盗む」という手法を超えた、<strong>「認知・生理的揺らぎへの介入」</strong>という高度な攻撃です。</p>
+<p>ニューロモルフィック・エッジデバイスを用いたシステムでは、ユーザーの神経活動（脳波や心拍、微細な筋肉の動きなど）とシステムの反応を同期させます。しかし、人間は常に完璧な状態ではありません。集中力の欠如や不安によって生じる「意識の揺らぎ」は、データとして見れば特異なノイズとなります。攻撃者はこの「揺らぎ」のパターンを解析し、システムが「信頼できるユーザーのノイズ」と誤認するように信号を擬態させることで、ゼロトラストの防壁を内側から無力化しようとしたのです。</p>
+              </div>
+            </div>
+            
+
+            <div class="column-box">
+              <h3>💡 2. 防御アーキテクチャと数理・技術ポイント</h3>
+              <div class="column-content">
+                <p>この脅威に対抗するために導入されたのは、<strong>「動的な信頼スコアに基づく自律的アクセス制御」</strong>です。以下の3点が技術的な鍵となります。</p>
+<p>*   <strong>神経同期型ゼロトラスト</strong>: 「一度認証すればOK」ではなく、常にユーザーの神経活動とシステムの共鳴状態を監視し続ける概念。</p>
+<p>*   <strong>高次元フーリエ変換による解析</strong>: 複雑なノイズの中から、攻撃者が意図的に送り込んだ「周期的な揺らぎ（虚空の共鳴）」を数学的に抽出・特定します。</p>
+<p>*   <strong>カットオフ・フィルタリング</strong>: 特定した異常周波数をリアルタイムで遮断し、信頼スコアが急激に変動するのを防ぐことで、システムの判断を安定させます。</p>
+              </div>
+            </div>
+            
+
+            <div class="column-box">
+              <h3>💡 3. 私たちが今日から実践できるセキュリティの視点</h3>
+              <div class="column-content">
+                <p>この物語は、技術が進歩するほど<strong>「人間そのものの特性（バイオメトリクス）」が鍵になる</strong>ことを示唆しています。これからのセキュリティを学ぶ上で大切なのは以下の3点です。</p>
+<p>*   <strong>多層防御の意識</strong>: パスワード一つで守るのではなく、「環境」「行動パターン」「生理的反応」など、複数の要素を組み合わせる視点を持つこと。</p>
+<p>*   <strong>「異常」の定義を疑う</strong>: システムが「正常」と判断しているものが、実は攻撃者に操作されている可能性（インサイド・エミュレーション）を常に考慮する姿勢。</p>
+<p>*   <strong>数理と直感の融合</strong>: 結衣のような精密な解析能力と、葵のような「違和感」に気づく洞察力の両方が、次世代のセキュリティエンジニアには求められます。</p>
+              </div>
+            </div>
+            
+    </section>
+
+    <!-- 前後ナビゲーション -->
+    <nav class="episode-nav">
+      <a href="ep115.html" class="nav-btn">← 第115話: 夢幻の記憶と共鳴する砦 〜記憶融合技...</a>
+      <a href="../index.html" class="nav-btn center">目次に戻る</a>
+      <a href="ep117.html" class="nav-btn next">第117話: 幽玄の記憶と共鳴する防壁 〜神経同期... →</a>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 放課後サイバーディフェンス・ラボ (Cybersecurity Novel Library)</p>
+    <p>Repository: <a href="https://github.com/k518-2026/cybersecurity-novel" target="_blank" rel="noopener" style="color: var(--primary);">k518-2026/cybersecurity-novel</a></p>
+  </footer>
+
+</body>
+</html>
