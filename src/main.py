@@ -3,6 +3,7 @@ import base64
 import glob
 import json
 import logging
+from src.wordless import wordless_prompt
 import os
 import re
 import shutil
@@ -301,7 +302,7 @@ def generate_4koma_illustration(dt_host: str, prompts: List[str], out_png: Path,
         scene_p = prompts[idx] if idx < len(prompts) else "Japanese high school cybersecurity club members smiling warmly in a bright modern computer lab"
         p_file = panel_dir / f"{out_png.stem}_p{idx + 1}.png"
         payload = {
-            "prompt": scene_p.strip().rstrip(".") + style_tail,
+            "prompt": wordless_prompt(scene_p.strip().rstrip(".") + style_tail),
             "negative_prompt": neg,
             "width": 512,
             "height": 512,
@@ -625,7 +626,9 @@ def main() -> None:
             logger.error("Draw Things server is offline or unreachable.")
             sys.exit(1)
 
-        planner_model = "qwen3.5:9b" if "qwen3.5:9b" in models else (models[0] if models else "qwen3.5:9b")
+        # 2026-12-04 ユーザー指示: あらすじも本文も同じ shosetsu（NOVEL_PLANNER_MODEL で変更可）
+        _want = os.getenv("NOVEL_PLANNER_MODEL", "shosetsu:latest")
+        planner_model = _want if _want in models else ("qwen3.5:9b" if "qwen3.5:9b" in models else (models[0] if models else "qwen3.5:9b"))
         # 2026-12-04: 本文は shosetsu（gemma4:12b ベース）で書く。qwen3.5:9b は日本語の本文が崩れる
         # （中国語の字の混入・英字の切れ端。書き比べで確認）ので、企画（JSON）だけに使う。
         writer_model = "shosetsu:latest" if "shosetsu:latest" in models else planner_model
