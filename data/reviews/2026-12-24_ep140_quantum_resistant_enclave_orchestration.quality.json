@@ -1,0 +1,11 @@
+{
+  "work_id": "ep140",
+  "issues": [
+    "英字の切れ端の混入: 権attacker（*   **WebAssembly (Wasm) サンドボッ…）"
+  ],
+  "fixed": [
+    "英字の切れ端の混入: 権attacker → 直した（*   **WebAssembly (Wasm) サンドボッ…）"
+  ],
+  "remaining": [],
+  "fatal": []
+}
