@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第139話 永遠の残響と不可侵の聖域 〜量子耐性暗号(PQC)統合型WebAssemblyサンドボックスによる極限隔離環境の実装〜 | 放課後サイバーディフェンス・ラボ</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Shippori+Mincho:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="story-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../index.html">トップ (目次)</a> &gt; <span>第139話</span>
+      </div>
+      <div class="story-ep-tag">Episode 139</div>
+      <h1 class="story-main-title">永遠の残響と不可侵の聖域 〜量子耐性暗号(PQC)統合型WebAssemblyサンドボックスによる極限隔離環境の実装〜</h1>
+      <div class="story-meta">
+        <span>📚 学習テーマ: <strong>ポスト量子時代のハードウェアセキュリティにおける超軽量・高信頼実行環境（TEE）と動的オーケストレーションの完全統合</strong></span>
+        <span>🏫 登場人物: 城崎悠真（部長・高2）、橘葵（部員・高2）、芹沢涼香准教授（大学メンター）</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container story-container">
+
+    <!-- ストーリーイラスト (4コマ漫画) -->
+    <section class="visual-card">
+      <div class="visual-header">
+        <h2>🎨 4コマ漫画挿絵（文字なし）</h2>
+        <span class="visual-badge">AI高解像度生成</span>
+      </div>
+      <div class="visual-body">
+        <img src="../assets/images/ep139_4koma.png" alt="第139話 ストーリーイラスト" class="responsive-img">
+        <p class="caption">▲ 【挿絵】青葉台高校 情報科学部＆帝都科学大学サイバーディフェンス・ラボでの実践シーン</p>
+      </div>
+    </section>
+
+    <!-- 4コマ漫画セリフ（日・英バイリンガル）※存在する場合 -->
+    
+            <div class="koma-script-box">
+              <div class="koma-script-header">
+                <h3>💬 4コマ漫画キャラクターセリフ (Story Dialogue Script)</h3>
+                <span class="lang-tag">日・英バイリンガル (JA / EN)</span>
+              </div>
+              <div class="koma-panels-list">
+                
+                <div class="koma-panel-item">
+                  <div class="koma-panel-badge">1コマ目（起）</div>
+                  <div class="koma-panel-body">
+                    <div class="koma-situation">導入場面の描写</div>
+                    <div class="koma-dialogue-ja">🗣️ <span class="koma-char-name">[葵]</span> 「この通信の流れ……まるで誰かが『秘密鍵』そのものがどう動こうとしているかを見張っているような、執念を感じるわ。」<br><span class="koma-char-name">[結衣]</span> 「…見つけました。パケットに含まれるのは格子基底問題に基づいた構造。つまりPQCの痕跡です。」</div>
+                    <div class="koma-dialogue-en">🌐 <span class="koma-char-name">[Aoi]</span> "This flow of communication... I can feel a sense of obsession, as if someone is watching how the 'secret key' itself intends to move."<br><span class="koma-char-name">[Yui]</span> "...I found it. The structure in the packet is based on the lattice-based problem. In other words, it's a trace of PQC."</div>
+                  </div>
+                </div>
+                
+                <div class="koma-panel-item">
+                  <div class="koma-panel-badge">2コマ目（承）</div>
+                  <div class="koma-panel-body">
+                    <div class="koma-situation">原因分析場面</div>
+                    <div class="koma-dialogue-ja">🗣️ <span class="koma-char-name">[悠真]</span> 「これは『未来』を狙った高度な罠です。量子コンピュータによる暗号破壊を前提に、こちらの防衛姿勢を誘導させようとしている……極めて狡猾な予備動作ですよ。」</div>
+                    <div class="koma-dialogue-en">🌐 <span class="koma-char-name">[Yuma]</span> "This is a sophisticated trap aimed at the 'future.' They are trying to guide our defensive posture by assuming that current encryption will be broken by quantum computers... it's an extremely cunning preliminary move."</div>
+                  </div>
+                </div>
+                
+                <div class="koma-panel-item">
+                  <div class="koma-panel-badge">3コマ目（転）</div>
+                  <div class="koma-panel-body">
+                    <div class="koma-situation">防御実装・検証場面</div>
+                    <div class="koma-dialogue-ja">🗣️ <span class="koma-char-name">[蓮]</span> 「うわあ、そりゃ大変だな……。盾を構えるだけで自分の体力を全部使い切るようなもんじゃねえか！」<br><span class="koma-char-name">[結衣]</span> 「それはできません。一歩でも妥協すれば、攻撃者の狙う『時間差の暗号破壊』に対する耐性が失われます。」</div>
+                    <div class="koma-dialogue-en">🌐 <span class="koma-char-name">[Ren]</span> "Wow, that's tough... It's like using up all your stamina just by raising your shield!"<br><span class="koma-char-name">[Yui]</span> "We can't do that. If we compromise even slightly, we lose our resistance to the 'time-lagged cryptanalysis' targeted by the attacker."</div>
+                  </div>
+                </div>
+                
+                <div class="koma-panel-item">
+                  <div class="koma-panel-badge">4コマ目（結）</div>
+                  <div class="koma-panel-body">
+                    <div class="koma-situation">解決と未来への展望</div>
+                    <div class="koma-dialogue-ja">🗣️ <span class="koma-char-name">[葵]</span> 「変化し続ける脅威に対し、こちらも動的に形を変え続ける必要があるんです。」<br><span class="koma-char-name">[悠真]</span> 「今回のPQC統合型サンドボックスは、その第一歩に過ぎません。しかし、ここでの経験が基礎となり、いつかこの街の基盤を守るための強固な礎になるはずです。」</div>
+                    <div class="koma-dialogue-en">🌐 <span class="koma-char-name">[Aoi]</span> "Against threats that constantly change, we also need to dynamically change our shape."<br><span class="koma-char-name">[Yuma]</span> "This PQC-integrated sandbox is only the first step. However, the experience we gained here will become the foundation for a strong cornerstone to protect the infrastructure of this city someday."</div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+            
+
+    <!-- 小説本文 -->
+    <section class="novel-section">
+      <div class="section-title">
+        <h2>📖 小説本文</h2>
+      </div>
+      <div class="novel-body">
+        <p>窓の外には夕刻のオレンジ色が伸び、大学の研究室には放課後の静謐な空気が漂っていた。高性能なサーバーラックが発する微かな駆動音と、時折弾かれるキーボードの打鍵音だけが、この空間の鼓動を刻んでいる。</p>
+<p class="dialogue">「……おかしいですね」</p>
+<p>城崎悠真はモニターを凝視したまま、眉間にわずかに皺を寄せた。大型ディスプレイには、ネットワークトラフィックの可視化データが流れている。
+「ただのノイズじゃない。特定のゲートウェイを経由して流入しているパケットの密度が、一定の周期でスパイクを起こしています」</p>
+<p>その言葉を聞き取った神崎蓮が、椅子を勢いよく回転させた。
+「え、マジかよ。俺の監視ツールにはまだ『異常』って警告出てねーぞ。……ちょっと待て、これプロトコルを分解しようとすると、ヘッダ部分がぐちゃぐちゃだ。まるで意図的にデータを Scramble（スクランブル）してるみたいだな」
+神崎は手際よくコマンドを打ち込み、パケットの構造を解析し始めた。画面上には意味をなさない文字列が滝のように流れ落ちる。</p>
+<p class="dialogue">「……神崎くん、無理に分解しようとしなくていいわ」
+橘葵が静かに口を開いた。彼女は背もたれに体を預け、モニターの隅で動く微細な挙動を追っている。
+「この通信の流れを見て。まるで誰かが鍵を探しているっていうより……特定の『秘密鍵』そのものが、どう動こうとしているかを見張っているような、執念を感じるわ」</p>
+<p>葵の鋭い洞察に、神崎が手を止めて唸る。
+「……確かに、ただの攻撃ならもっと派手に扉を壊しに来るはずだぜ。これは何かの『予行演習』か？」</p>
+<p>その時、隣で黙々と数式とコードを照らし合わせていた白石結衣が、小さく声を上げた。
+「……見つけました」
+彼女は手元のタブレットを操作し、解析データを共有する。
+「パケットのペイロードに含まれる暗号化の断片を確認しました。これは……格子基底問題（Lattice-based problem）に基づいた構造に見えます。つまり、量子耐性暗号、いわゆるＰＱＣ（Post-Quantum Cryptography）の痕跡です」</p>
+<p>部屋の空気が一瞬で凍りついた。
+「ＰＱＣ？」
+神崎が首を傾げる。
+「それって、まだ実用化の段階じゃねえ技術だろ。なんで今、これが出てくるんだよ」</p>
+<p>城崎はモニターから視線を外し、４人をゆっくりと見渡した。その瞳には、解析結果に対する深い懸念の色が浮かんでいる。
+「……神崎くん、白石さん。これは単なる現在のシステムを壊そうとする攻撃ではありません」</p>
+<p>彼は重厚な声で、警告を発した。
+「これは『未来』を狙った高度な罠です。数年後、量子コンピュータによって現在の暗号が破られることを前提に、あらかじめこちらの防衛姿勢を誘導させようとしている……。我々の足元を掬うための、極めて狡猾な予備動作ですよ」</p>
+<div class="scene-break">✦ ✦ ✦</div>
+<p>夜の静寂が支配する研究室には、複数のモニターから漏れる光と、微かな冷却ファンの回転音だけが響いていた。窓の外では街の灯りが遠ざかり、彼らの空間は情報の海へと没入していく。</p>
+<p class="dialogue">「……問題は、PQCの『重さ』です」
+白石が自身の端末に複雑なグラフを映し出し、静かに口を開いた。彼女の指先は正確に動いている。
+「格子暗号のような構造を実用レベルで回すには、現在の一般的なハードウェア資源に対して極めて過酷な負荷がかかります。特にメモリ消費と計算時間のトレードオフが深刻です。このままでは、防御のためにシステムを動かした瞬間にリソースを食いつぶされ、脆弱性が露呈します」</p>
+<p class="dialogue">「うわあ、そりゃ大変だな……。盾を構えるだけで自分の体力を全部使い切るようなもんじゃねえか」
+神崎が椅子に深く背をもたれさせながら、頭を掻いた。彼はホワイトボードの前に移動し、マーカーを手に取り始めた。
+「だったら、隔離環境（サンドボックス）を徹底的に作り込みゃいいんだ。WebAssemblyを使えば、特定の命令セットを抽象化して安全な実行空間を作れる。まるで、特殊な防弾ガラスで囲まれた個室の中でだけ、怪しいプログラムを動かさせるような構造だ。俺なら、この『隔離の層』を多重に重ねる構成にする」</p>
+<p>神崎がホワイトボードに勢いよく構成図を描き込んでいく。抽象的な箱と矢印が、複雑なネットワークのように絡み合っていく。それを見守る城崎は、手元のノートに理論的な境界線を書き込みながら静かに言った。
+「神崎くんの言う隔離構造は正しいですが、境界線の定義を厳格にする必要がありますね。WebAssemblyのメモリ空間とホストOSの間の『隙間』をいかにゼロにするか。ここが定義されていないと、攻撃者はその隙間から漏れ出た情報を拾ってしまう」</p>
+<p>城崎はペンを置き、鋭く指示を出した。
+「僕が理論的なセキュリティ境界を再定義します。白石さんはその上で、PQCの計算負荷を最小化するための最適解を探ってください」</p>
+<p>一方、葵はメインモニターの隅で流れる生データのログを凝視していた。彼女の表情は険しい。
+「……ねえ、ちょっと待って。この挙動を見て」
+彼女が指差したのは、極めて微細なメモリへのアクセス履歴だった。
+「サンドボックスの初期プロトコルを組んでいる最中だけど、特定のタイミングで不規則なメモリアクセスが発生しているわ。一見するとノイズに見えるけど……これ、意図的なものじゃない？」</p>
+<p>神崎は眉をひそめ、葵の指摘した箇所を精査する。
+「えっ、本当だ……。このタイミング、PQCの鍵生成プロセスと重なってるぞ」
+彼は即座にキーボードを叩き、サンドボックス構造の初期プロトコルを実装し始めた。画面上ではコンパイルとテストが繰り返され、一進一退の攻防が続く。</p>
+<p class="dialogue">「……いや、待ってくれ白石さん！ この計算資源の制約下で、このセキュリティレベルを維持するのは物理的に厳しいよ！」
+神崎が叫ぶように訴えた。
+「今のままじゃ実行速度が遅すぎて実用的じゃない。アルゴリズムを簡略化してでも、動くものを作るべきだ」</p>
+<p>白石は顔を上げず、しかし毅然とした口調で反論した。
+「それはできません。一歩でも妥協すれば、攻撃者の狙う『時間差の暗号破壊』に対する耐性が失われます。計算コストの問題なら、ハードウェア側の最適化を検討すべきです」</p>
+<p>二人の声が重なり、夜の研究室に火花を散らすような議論が響き渡った。</p>
+<div class="scene-break">✦ ✦ ✦</div>
+<p>窓の外は深い闇に包まれ、研究室にはサーバーの駆動音と、数台のモニターから放たれる青白い光だけが漂っていた。</p>
+<p class="dialogue">「……よし、サンドボックスのデプロイを開始する。WebAssemblyの仮想命令セットを介して、PQCの演算ユニットを完全に隔離するぞ」
+神崎は集中力を研ぎ澄ませ、キーボードを叩き込んだ。画面上には複雑な依存関係を示すグラフが展開され、システムが「極限隔離環境」としての初期起動を試みる。しかし、テストプログラムを実行した瞬間、警告の赤文字が点滅した。</p>
+<p class="dialogue">「おかしい……メモリリークのような挙動が出てる。でも、コード上には明らかに境界を越えるような処理はないはずだぞ」
+神崎の声に苛立ちが混じる。彼はデバッグログを高速で流しながら、原因の特定に躍起になった。</p>
+<p>その隣で白石は、数式が並ぶホワイトボードとノートを交互に見つめていた。彼女の指先は微かに震えている。
+「……神崎さん、私の計算だとこのPQCアルゴリズムの特定の変数は、ハードウェアのレジスタとの間で一瞬だけ不整合を起こすはずです。数理的な矛盾点を探していますが、理論上は正しい。なのに、なぜ実装で挙動が揺れるのか……」</p>
+<p class="dialogue">「ちょっと待って」
+葵が静かに手を挙げた。彼女の視線は、神崎が見ているログよりもさらに深い階層――ハードウェアレベルのキャプチャデータに固定されていた。
+「この不規則なアクセスを見て。さっきからずっと同じパターンで、特定のメモリ領域を『かすめて』いるわ。まるで、中身を盗み見ようとして失敗しているみたい……」</p>
+<p>神崎が画面を引き寄せ、葵の指摘した箇所を拡大する。
+「……えっ？ これ、キャッシュへのアクセス頻度が偏ってる……。これじゃあサンドボックスの内側からじゃない、外側のハードウェア特性を突いてるのか？」</p>
+<p class="dialogue">「そうよ」
+葵の声に鋭い光が宿った。
+「さっきの挙動は単なるノイズじゃないわ。攻撃者は量子耐性を守らせるためにわざと重い処理を強いて、こちらのシステムを過負荷状態に追い込もうとしている。その隙に、キャッシュの偏りから秘密鍵の一部を推測する……『サイドチャネル攻撃』の予備動作ね」</p>
+<p>背後で静かに見守っていた城崎が、一歩前へ出た。彼はモニターの内容を一瞥し、深く息を吐く。
+「なるほど、彼らは壁の外からこちらの弱点を探っているわけですね。ならば、防御のあり方を変える必要があります」
+城崎は手元のタブレットに数式を書き込み始めた。
+「単に隔離するだけでは不十分です。PQC統合型WebAssemblyサンドボックスを、静的な箱ではなく『動的な契約』として再定義しましょう。計算資源の配分を常にランダム化しつつ、論理的な整合性を保つ……いわば、迷宮のように構造を変化させ続ける守護者のような設計に修正します」</p>
+<p class="dialogue">「理論的な修正ですか。それなら……」
+白石が顔を上げた。神崎も力強く頷く。
+「やってみるanimation。俺が動的オーケストレーションの制御コードを書く、白石さんはPQCの数理的整合性を担保する最後の関数を！」</p>
+<p>二人が同時にキーボードに指を置いた。深夜の静寂の中、高速な打鍵音が規則正しく響き渡る。
+神崎の手が止まり、最後の一行を入力した。エンターキーを押す。</p>
+<p>画面上の警告が消え、複雑なプロトコルが瞬く間に統合されていく。数秒の沈黙の後、システムステータスには「Secure Environment Active」という文字が鮮やかに浮かび上がった。</p>
+<div class="scene-break">✦ ✦ ✦</div>
+<p>窓の外から差し込む朝日は、深夜まで明かした研究室の埃を黄金色に照らしていた。昨日までの張り詰めた空気は和らぎ、代わりに達成感の残滓と、コーヒーの苦い香りが部屋を満たしている。</p>
+<p>白石は眼鏡を押し上げ、モニターに並んだ論文の引用文献を見つめていた。
+「……今回の事案で得られた知見は、単なる防御手法の確立以上の意味を持ちますね。特にハードウェア資源の動的配分とPQCの統合モデルは、次世代の計算基盤における標準的なセキュリティ・プロトコルとして、十分に論文に値する内容です」
+彼女は静かな手つきでキーを叩き、論理的な整合性を整えていく。その表情には、難解な数理を攻略した者だけが持つ、澄んだ知性が宿っていた。</p>
+<p class="dialogue">「いいか、これを見ろよ！」
+神崎が自分の端末を葵と城崎の方へ向けた。画面には、彼らが構築したシステムの構造図が複雑に展開されている。
+「俺たちが組んだ動的オーケストレーションの動きだ。攻撃者が入り込もうとするたびに、サンドボックスの内部構造を組み替えて『迷路』に変える。これこそ、俺たちの誇る最新鋭の防壁だよ」
+神崎の声には、技術への純粋な情熱と、仲間と共に壁を乗り越えたという高揚感が混じっていた。</p>
+<p>葵はそれを見つめながら、ふと横に立つ城崎に視線を移した。
+（この人は、本当にすごい……）
+単なる知識の伝達者ではない。困難に直面した時、常に最善の理論を提示し、部員一人ひとりの能力を引き出すための「道」を示す。葵は彼が背負っている責任の重さを知っていた。学生でありながら研究員として研鑽する彼の横顔には、次世代を守ろうとする強い意志が刻まれている。葵は小さく頷き、信頼を込めて視線を戻した。</p>
+<p>城崎は窓の外に広がる街並みを眺め、穏やかな口調で語り始めた。
+「今回の件で分かったのは、技術の進化は常に攻撃者とのいたちごっこだということです。量子コンピュータが実用化される未来において、セキュリティは『壁を作る』ことだけでは守れません。変化し続ける脅威に対し、こちらも動的に形を変え続ける必要があるんです」
+彼は振り返り、誇らしげな表情を浮かべる部員たちに微笑みかけた。
+「今回のPQC統合型サンドボックスは、その第一歩に過ぎません。しかし、ここでの経験が基礎となり、いつかこの街の基盤を守るための強固な礎になるはずです」</p>
+<p class="dialogue">「……次はもっと高度な暗号技術で街を守ろうぜ」
+神崎が冗談めいた、けれど真剣な決意を込めて呟く。
+その言葉に呼応するように、部員たちの視線は再びモニターへと注がれた。朝日の中、研究室には静かな、しかし熱い意志を宿した余韻が響いていた。</p>
+      </div>
+    </section>
+
+    <!-- TikZ 技術構造図解 -->
+    <section class="visual-card">
+      <div class="visual-header">
+        <h2>📊 セキュリティ構造図解 (TikZ LuaLaTeX生成)</h2>
+        <span class="visual-badge">国家安全基準・工学図解</span>
+      </div>
+      <div class="visual-body">
+        <img src="../assets/images/fig139_quantum_secure_wasm_orchestration.png" alt="第139話 セキュリティ構造図解" class="responsive-img">
+        <p class="caption">▲ 【技術構造図】IPAデジタルスキル標準・国際規格に準拠した仕組みのモデル化</p>
+      </div>
+    </section>
+
+    <!-- 深掘りコラム -->
+    <section class="column-section">
+      <div class="section-title">
+        <h2>💡 高校生のためのセキュリティ深掘りコラム ＆ 大学進路ガイド</h2>
+      </div>
+      
+            <div class="column-box">
+              <h3>💡 1. 今回の脅威と背景メカニズム</h3>
+              <div class="column-content">
+                <p>今回の物語で描かれたのは、<strong>「量子耐性暗号（PQC）」への移行期に発生する高度なサイバー攻撃</strong>です。現在主流のRSA暗号などは、将来高性能な量子コンピュータが完成すれば瞬時に解読される可能性があるため、世界中で次世代の暗号規格（格子暗号など）への置き換えが進んでいます。</p>
+<p>しかし、新しい暗号は計算負荷が高いため、攻撃者は「わざと重い処理を強いてシステムを過負荷にし、その隙にハードウェアの物理的な挙動（キャッシュの偏りなど）から情報を盗み出す」という非常に高度な<strong>サイドチャネル攻撃</strong>を仕掛けてきました。</p>
+              </div>
+            </div>
+            
+
+            <div class="column-box">
+              <h3>💡 2. 防御アーキテクチャと数理・技術ポイント</h3>
+              <div class="column-content">
+                <p>物語の核心である「PQC統合型WebAssemblyサンドボックス」には、以下の3つの高度な技術が組み合わされています。</p>
+<p>*   <strong>格子基底問題（Lattice-based Problem）</strong>: PQCの主要な数学的基礎の一つ。多次元の格子点における最短ベクトルを見つけることの困難さを利用し、量子コンピュータでも解読が難しい暗号を実現します。</p>
+<p>*   <strong>WebAssembly (Wasm) サンドボックス</strong>: Webブラウザ等で高速・安全に動くバイナリ形式です。これをサーバーサイドで活用することで、実行環境を「論理的に隔離」し、外部からの不正な干渉を防ぎます。</p>
+<p>*   <strong>動的オーケストレーション</strong>: 守りの壁（サンドボックス）を固定された箱にするのではなく、計算資源の配分や内部構造を常にランダムに変化させる技術です。これにより、攻撃者が「弱点」を見つけるためのパターン解析を無効化します。</p>
+              </div>
+            </div>
+            
+
+            <div class="column-box">
+              <h3>💡 3. 私たちが今日から実践できるセキュリティの視点</h3>
+              <div class="column-content">
+                <p>高度な数理やアーキテクチャは専門的ですが、大切な本質は<strong>「多層防御」と「動的な思考」</strong>です。</p>
+<p>*   <strong>境界線を意識する</strong>: 「ここまでは安全」という境界を常に疑い、システム間の隙間（APIの不備やメモリ管理のミス）に目を向ける習慣を持ちましょう。</p>
+<p>*   <strong>最新技術への関心</strong>: 量子コンピュータやPQCのような「次に来る技術」を知ることは、将来の情報セキュリティエンジニアとして大きな武器になります。</p>
+<p>*   <strong>理論と実装の両立</strong>: どんなに優れた数理（理論）も、実際のハードウェア上で動かした時に初めて意味を持ちます。「正しく動くこと」と「安全であること」のトレードオフを考える姿勢を大切にしてください。</p>
+              </div>
+            </div>
+            
+    </section>
+
+    <!-- 前後ナビゲーション -->
+    <nav class="episode-nav">
+      <a href="ep138.html" class="nav-btn">← 第138話: 星霜の残響と不可侵の聖域 〜量子耐性...</a>
+      <a href="../index.html" class="nav-btn center">目次に戻る</a>
+      <a href="ep140.html" class="nav-btn next">第140話: 極光の残響と不変の聖域 〜量子耐性暗... →</a>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 放課後サイバーディフェンス・ラボ (Cybersecurity Novel Library)</p>
+    <p>Repository: <a href="https://github.com/k518-2026/cybersecurity-novel" target="_blank" rel="noopener" style="color: var(--primary);">k518-2026/cybersecurity-novel</a></p>
+  </footer>
+
+</body>
+</html>
